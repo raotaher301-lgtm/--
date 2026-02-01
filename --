@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6eb;
+      font-family: sans-serif;
+    }
+
+    .box {
+      text-align: center;
+      position: relative;
+      width: 400px;
+      height: 200px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #4caf50;
+      color: white;
+      left: 80px;
+      top: 120px;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+      left: 220px;
+      top: 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Will you be my Valentine? 💘</h2>
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const box = document.querySelector(".box");
+      const maxX = box.clientWidth - noBtn.offsetWidth;
+      const maxY = box.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+  </script>
+
+</body>
+</html>
